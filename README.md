@@ -1,79 +1,62 @@
 # HappyBee
 
-MVP Android en Flutter para apoyar a niños de 7 a 12 años con una rutina guiada de higiene bucal y permitir al apoderado revisar sus registros.
+HappyBee es un MVP académico para Android que guía a niños de 7 a 12 años en una rutina de higiene bucal de dos minutos y permite a su apoderado revisar los perfiles y registros de sesión.
 
-## Funciones implementadas
+## Funcionalidades
 
-- Registro, inicio y cierre de sesión del apoderado con Firebase Authentication.
-- Creación, consulta y edición del perfil infantil en Cloud Firestore.
-- Sesión guiada de 120 segundos, dividida en cuatro zonas, con opción de finalizar antes.
-- Captura opcional con el plugin `camera` durante una sesión activa.
-- Registro de sesiones e historial por perfil infantil.
-- Evidencia JPEG opcional mediante Firebase Storage; la subida se validó en Firebase Local Emulator Suite. Firestore conserva la ruta privada.
-- Reglas de Firestore y Storage para limitar el acceso a la cuenta propietaria.
+- Registro e inicio de sesión del apoderado.
+- Creación y edición de perfiles infantiles.
+- Rutina guiada de 120 segundos, organizada en cuatro zonas de cepillado.
+- Historial de sesiones completas e incompletas.
+- Captura opcional de evidencia durante una sesión.
 
-## Estado para la entrega (01-12-2026)
+## Tecnologías
 
-El APK release se generó, instaló en el emulador Medium Phone API 37 y el estudiante confirmó que pudo iniciar sesión. El AAB release también se generó y verificó con `jarsigner` (`jar verified`). Los archivos están en `build/app/outputs/flutter-apk/app-release.apk` y `build/app/outputs/bundle/release/app-release.aab`.
+- Flutter y Dart.
+- Firebase Authentication para cuentas.
+- Cloud Firestore para perfiles, sesiones e historial.
+- Firebase Storage para evidencia fotográfica.
+- `camera` para el acceso a la cámara en Android.
 
-Authentication, perfiles, sesiones, historial y subida de evidencia se probaron manualmente. Las pruebas de Auth/Firestore/Storage para la cámara se hicieron con Firebase Local Emulator Suite; el Storage de producción no está verificado. La prueba de cámara física se omitió por disponibilidad, según decisión del estudiante; la cámara se había probado con webcam en AVD.
+## Requisitos
 
-El material de marca y Play Store está en `assets/brand/` y `assets/play_store/`. Las capturas de evidencia están en `screenshots/`. Los ZIP de entrega se preparan fuera del árbol del proyecto para no duplicar aquí esos recursos. `tasks/test-plan.md` distingue confirmaciones previas de casos aún no ejecutados.
+- Flutter SDK y extensiones Flutter/Dart para VS Code.
+- Android Studio con Android SDK, Platform-Tools y un dispositivo o emulador Android.
+- JDK 17, incluido en Android Studio.
+- Node.js y Firebase CLI cuando se utilice Firebase Local Emulator Suite.
 
-Pendientes de cierre: completar P-03, P-05, P-08 y P-10 con evidencia; revisar P-04; agregar la firma personal a la bitácora de Moodle; completar el correo de contacto de la política demo si se requiere; confirmar que Moodle registra la actividad como entregada. La cámara física se omitió y Storage de producción no se validó.
+## Instalación y ejecución
 
-## Ejecutar con Firebase Emulator Suite
-
-En PowerShell, abre una terminal en la raíz del proyecto. Inicia Authentication, Firestore y Storage en una terminal y déjala abierta:
-
-```powershell
-$env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"
-$env:Path = "$env:JAVA_HOME\bin;$env:Path"
-New-Item -ItemType Directory -Force .\emulator-data | Out-Null
-firebase.cmd emulators:start --only auth,firestore,storage --project demo-happybee --export-on-exit=.\emulator-data
-```
-
-La primera vez inicia sin `--import`; al cerrar normalmente, Firebase exporta los datos a `emulator-data`. En las siguientes sesiones puedes añadir `--import=.\emulator-data` para recuperarlos.
-
-Inicia el AVD desde Android Studio. En una segunda terminal ejecuta `flutter devices`, copia el identificador del emulador y reemplaza `emulator-5554`:
-
-```powershell
+```bash
+git clone https://github.com/Miguelinho1012/Happybee.git
+cd Happybee
 flutter pub get
-flutter run -d emulator-5554 --dart-define=USE_FIREBASE_EMULATORS=true --dart-define=FIREBASE_EMULATOR_HOST=10.0.2.2
+flutter run
 ```
 
-La interfaz de Emulator Suite está en `http://127.0.0.1:4100`. Selecciona el bucket configurado `happybee-de09e.firebasestorage.app` en Storage. Para un teléfono USB, configura `adb reverse` en los puertos 9099, 8080 y 9199 y usa `FIREBASE_EMULATOR_HOST=127.0.0.1`.
+La aplicación usa la configuración cliente de Firebase en `lib/firebase_options.dart`. Para configurar un proyecto Firebase, levantar los emuladores locales o ejecutar pruebas en Android, consulta [docs/installation.md](docs/installation.md).
 
-Si no se define `USE_FIREBASE_EMULATORS=true`, la aplicación usa la configuración Firebase cliente de `lib/firebase_options.dart`.
+## Firebase y estado de validación
+
+Authentication, Firestore y la carga de imágenes se probaron durante el desarrollo con Firebase Local Emulator Suite. La cámara se demostró con la webcam del computador conectada al AVD. No se realizó la prueba con cámara física y la carga a Firebase Storage de producción no se validó. Usa datos ficticios; no ingreses información ni fotos reales de menores.
+
+La matriz de pruebas y sus evidencias están en [tasks/test-plan.md](tasks/test-plan.md).
 
 ## Compilación Android
 
-```powershell
+```bash
 flutter build apk --release
 flutter build appbundle --release
 ```
 
-El proyecto quedó configurado para firmar release con el keystore propio ubicado fuera del repositorio y descrito por `android/key.properties`. El AAB de entrega ya se generó y su firma se verificó con `jarsigner` (`jar verified`). No publiques el keystore ni sus contraseñas. Si clonas el proyecto en otro equipo, vuelve a crear `android/key.properties` localmente usando tu copia segura del keystore.
+La firma release requiere un keystore propio y `android/key.properties`, que se mantienen fuera del repositorio. Consulta [docs/installation.md](docs/installation.md) para la configuración de desarrollo y firma. El [Release v1.0.0](https://github.com/Miguelinho1012/Happybee/releases/tag/v1.0.0) contiene el APK y el AAB publicados para esta entrega.
 
-Para preparar la firma en Windows, genera el keystore fuera del repositorio. `keytool` solicitará las contraseñas en la terminal; no las compartas en el chat ni en Git:
+## Estructura
 
-```powershell
-& "$env:JAVA_HOME\bin\keytool.exe" -genkeypair -v -keystore "$env:USERPROFILE\happybee-upload-key.jks" -alias happybee -keyalg RSA -keysize 2048 -validity 10000 -storetype JKS
-Copy-Item android\key.properties.example android\key.properties
-```
-
-Edita `android/key.properties` con la ruta absoluta del keystore, el alias `happybee` y las contraseñas que escribiste en `keytool`. Ese archivo y el keystore están excluidos de Git. La configuración Gradle detiene una compilación release si el archivo está incompleto o no encuentra la clave.
-
-## Estructura del repositorio
-
-- `requirements.md`: alcance funcional seleccionado.
-- `specs/`: especificaciones y criterios de aceptación.
-- `tasks/`: plan de implementación y matriz de pruebas.
+- `lib/`: aplicación Flutter organizada por funcionalidades.
+- `assets/brand/`: identidad visual y guía de marca.
+- `assets/play_store/`: icono, capturas y material gráfico.
 - `docs/`: instalación, arquitectura, modelo de datos y manual.
-- `assets/brand/`: guía inicial de identidad visual.
-- `assets/icon/`: fuente vectorial, ícono PNG y primer plano adaptativo de Android.
-- `assets/play_store/`: ícono 512 × 512 para la ficha de tienda.
-- `lib/`: código Flutter organizado por funcionalidad.
-- `firestore.rules`, `storage.rules`: reglas de acceso.
-
-Usa nombres y datos ficticios. No recopiles ni almacenes fotos reales de menores para la demostración.
+- `specs/`: requisitos y criterios por funcionalidad.
+- `tasks/`: planificación y matriz de pruebas.
+- `firestore.rules` y `storage.rules`: reglas de acceso de Firebase.
