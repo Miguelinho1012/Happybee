@@ -1,0 +1,20 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    match /users/{uid}/children/{childId}/sessions/{sessionId}/evidence.jpg {
+      // Cada apoderado solo puede acceder a la evidencia dentro de su propia carpeta.
+      allow read, delete: if isOwner(uid);
+
+      // Acepta únicamente imágenes JPEG de hasta 5 MB.
+      allow create, update: if isOwner(uid)
+        && request.resource != null
+        && request.resource.size <= 5 * 1024 * 1024
+        && request.resource.contentType == 'image/jpeg';
+    }
+  }
+}

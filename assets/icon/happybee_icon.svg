@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#43A6A0"/>
+  <defs>
+    <clipPath id="bee-body"><ellipse cx="256" cy="259" rx="125" ry="120"/></clipPath>
+  </defs>
+  <g stroke="#243746" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="170" cy="169" rx="69" ry="42" transform="rotate(-30 170 169)" fill="#FFF9EC"/>
+    <ellipse cx="342" cy="169" rx="69" ry="42" transform="rotate(30 342 169)" fill="#FFF9EC"/>
+    <path d="M214 151 Q204 125 183 127" fill="none"/>
+    <path d="M298 151 Q308 125 329 127" fill="none"/>
+    <circle cx="183" cy="130" r="7" fill="#F6C445" stroke-width="6"/>
+    <circle cx="329" cy="130" r="7" fill="#F6C445" stroke-width="6"/>
+    <ellipse cx="256" cy="260" rx="125" ry="121" fill="#F6C445"/>
+    <g clip-path="url(#bee-body)" stroke="none" fill="#243746">
+      <rect x="120" y="292" width="272" height="26" rx="13"/>
+      <rect x="140" y="335" width="232" height="24" rx="12"/>
+    </g>
+    <circle cx="218" cy="236" r="9" fill="#243746" stroke="none"/>
+    <circle cx="294" cy="236" r="9" fill="#243746" stroke="none"/>
+    <path d="M226 265 Q256 293 286 265" fill="none" stroke-width="9"/>
+    <ellipse cx="193" cy="262" rx="8" ry="5" fill="#EF805A" stroke="none"/>
+    <ellipse cx="319" cy="262" rx="8" ry="5" fill="#EF805A" stroke="none"/>
+    <path d="M321 321 L369 252" fill="none" stroke="#243746" stroke-width="20"/>
+    <path d="M321 321 L369 252" fill="none" stroke="#43A6A0" stroke-width="11"/>
+    <rect x="355" y="226" width="31" height="42" rx="9" transform="rotate(35 370.5 247)" fill="#FFF9EC"/>
+    <path d="M363 230 L358 222 M372 232 L371 222 M381 238 L385 230" fill="none" stroke-width="5"/>
+  </g>
+</svg>

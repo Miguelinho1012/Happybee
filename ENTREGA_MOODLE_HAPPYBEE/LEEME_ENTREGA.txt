@@ -1,0 +1,5 @@
+ENTREGA HAPPYBEE · MATERIAL PREPARADO PARA MOODLE
+
+Incluye código fuente lib comprimido, material de Play Store, seis capturas de evidencia y documentación SDD, pruebas, manual, política de privacidad demo y bitácora borrador.
+
+Adjuntar por separado desde la carpeta build del proyecto: APK release y AAB firmado. Completar con datos del estudiante, enlaces GitHub, correo de contacto y firma personal. No adjuntar `android/key.properties` ni el keystore.

@@ -1,0 +1,6 @@
+# Copia este archivo como android/key.properties y completa estos valores.
+# No uses este archivo de ejemplo para firmar la entrega.
+storePassword=CAMBIAR_POR_TU_CLAVE
+keyPassword=CAMBIAR_POR_TU_CLAVE
+keyAlias=happybee
+storeFile=C:/Users/migue/happybee-upload-key.jks

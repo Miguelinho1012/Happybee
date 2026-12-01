@@ -1,0 +1,99 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function validChildProfile(uid) {
+      return request.resource.data.keys().hasOnly([
+          'apoderadoUid',
+          'name',
+          'age',
+          'avatarId',
+          'createdAt',
+          'updatedAt'
+        ])
+        && request.resource.data.keys().hasAll([
+          'apoderadoUid',
+          'name',
+          'age',
+          'avatarId',
+          'createdAt',
+          'updatedAt'
+        ])
+        && request.resource.data.apoderadoUid == uid
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 40
+        && request.resource.data.age is int
+        && request.resource.data.age >= 7
+        && request.resource.data.age <= 12
+        && request.resource.data.avatarId is string
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.updatedAt is timestamp;
+    }
+
+    function validBrushingSession(uid, childId) {
+      return request.resource.data.keys().hasOnly([
+          'apoderadoUid',
+          'childId',
+          'startedAt',
+          'endedAt',
+          'durationSeconds',
+          'status',
+          'estadoEvidencia',
+          'evidenciaPath',
+          'createdAt'
+        ])
+        && request.resource.data.keys().hasAll([
+          'apoderadoUid',
+          'childId',
+          'startedAt',
+          'endedAt',
+          'durationSeconds',
+          'status',
+          'estadoEvidencia',
+          'evidenciaPath',
+          'createdAt'
+        ])
+        && request.resource.data.apoderadoUid == uid
+        && request.resource.data.childId == childId
+        && request.resource.data.startedAt is timestamp
+        && request.resource.data.endedAt is timestamp
+        && request.resource.data.durationSeconds is int
+        && request.resource.data.durationSeconds >= 0
+        && request.resource.data.durationSeconds <= 120
+        && request.resource.data.status in ['completada', 'incompleta']
+        && request.resource.data.estadoEvidencia
+          in ['sin_evidencia', 'pendiente', 'disponible', 'fallida']
+        && request.resource.data.evidenciaPath is string
+        && request.resource.data.createdAt is timestamp;
+    }
+
+    match /users/{uid}/children/{childId} {
+      // El UID de la ruta separa los datos de cada apoderado.
+      allow read: if isOwner(uid);
+      allow create: if isOwner(uid) && validChildProfile(uid);
+      allow update: if isOwner(uid)
+        && resource.data.apoderadoUid == uid
+        && validChildProfile(uid);
+      allow delete: if isOwner(uid)
+        && resource.data.apoderadoUid == uid;
+
+      match /sessions/{sessionId} {
+        allow read: if isOwner(uid);
+        allow delete: if isOwner(uid)
+          && resource.data.apoderadoUid == uid;
+        allow create: if isOwner(uid)
+          && validBrushingSession(uid, childId);
+        allow update: if isOwner(uid)
+          && resource.data.apoderadoUid == uid
+          && resource.data.childId == childId
+          && validBrushingSession(uid, childId)
+          && request.resource.data.startedAt == resource.data.startedAt;
+      }
+    }
+  }
+}
