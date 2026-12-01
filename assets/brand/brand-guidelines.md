@@ -31,4 +31,4 @@ El icono, la paleta y el tono se aplican en la interfaz, el icono Android, las s
 - Icono de tienda: `assets/play_store/icon_512x512.png`.
 - Imagen destacada: `assets/play_store/feature_graphic_1024x500.png`.
 - Capturas: `assets/play_store/screenshots/`.
-- Material de publicación: `KIT_PUBLICACION_APP.zip`.
+- Material gráfico de publicación: `assets/play_store/`.

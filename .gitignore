@@ -37,4 +37,10 @@ emulator-data/
 tmp/
 firebase-export-*/
 android/local.properties
+# Delivery bundles are kept outside the source tree to avoid duplicate assets.
+/ENTREGA_MOODLE_HAPPYBEE/
+/ENTREGA_MOODLE_HAPPYBEE.zip
+/KIT_PUBLICACION_APP/
+/KIT_PUBLICACION_APP.zip
+/lib_happybee.zip
 assets/play_store/screenshots/apk-release-login.png

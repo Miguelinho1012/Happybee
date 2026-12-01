@@ -18,9 +18,9 @@ El APK release se generó, instaló en el emulador Medium Phone API 37 y el estu
 
 Authentication, perfiles, sesiones, historial y subida de evidencia se probaron manualmente. Las pruebas de Auth/Firestore/Storage para la cámara se hicieron con Firebase Local Emulator Suite; el Storage de producción no está verificado. La prueba de cámara física se omitió por disponibilidad, según decisión del estudiante; la cámara se había probado con webcam en AVD.
 
-El material de marca y Play Store está en `assets/play_store/` y `KIT_PUBLICACION_APP.zip`. Las capturas de evidencia están en `screenshots/`. `tasks/test-plan.md` distingue confirmaciones previas de casos aún no ejecutados.
+El material de marca y Play Store está en `assets/brand/` y `assets/play_store/`. Las capturas de evidencia están en `screenshots/`. Los ZIP de entrega se preparan fuera del árbol del proyecto para no duplicar aquí esos recursos. `tasks/test-plan.md` distingue confirmaciones previas de casos aún no ejecutados.
 
-Pendientes de cierre: completar P-03, P-05, P-08 y P-10 con evidencia; revisar P-04; configurar un remoto GitHub e identidad local para commits/release; personalizar la bitácora y la política de privacidad; subir los artefactos a Moodle.
+Pendientes de cierre: completar P-03, P-05, P-08 y P-10 con evidencia; revisar P-04; agregar la firma personal a la bitácora de Moodle; completar el correo de contacto de la política demo si se requiere; confirmar que Moodle registra la actividad como entregada. La cámara física se omitió y Storage de producción no se validó.
 
 ## Ejecutar con Firebase Emulator Suite
 

@@ -1,6 +1,0 @@
-Paquetes Android generados y probados:
-
-APK release: build/app/outputs/flutter-apk/app-release.apk (50,6 MB). Instalado y login probado en emulador API 37.
-AAB firmado: build/app/outputs/bundle/release/app-release.aab (52,9 MB). Verificación jarsigner: jar verified.
-
-Adjunta ambos archivos por separado en Moodle o en el GitHub Release. El keystore y android/key.properties no se incluyen.

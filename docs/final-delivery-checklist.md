@@ -1,23 +1,21 @@
 # Cierre de entrega HappyBee · 01-12-2026
 
-## Listo
-- MVP Flutter: autenticación, perfiles, panel, guía de 120 s, historial y evidencia opcional.
-- Material gráfico: icono, manual de marca, seis capturas, cuatro promocionales, imagen destacada, textos y maqueta.
-- APK release: `build/app/outputs/flutter-apk/app-release.apk` (50,6 MB), instalado en emulador Android API 37; el estudiante confirmó inicio de sesión.
-- AAB firmado: `build/app/outputs/bundle/release/app-release.aab` (52,9 MB); verificado con `jarsigner` (`jar verified`).
-- Archivo de fuentes `lib_happybee.zip` y paquete documental de Moodle preparados en el proyecto.
+## Entregables preparados
+- Repositorio GitHub con código Flutter y documentación SDD; Release `v1.0.0` con APK y AAB.
+- APK release instalado en emulador Android API 37; inicio de sesión comprobado.
+- AAB firmado y verificado con `jarsigner` (`jar verified`).
+- Manual básico de marca, logo, icono 512 × 512, feature graphic 1024 × 500, ficha comercial y seis capturas reales anonimizadas.
+- El paquete de Moodle se conserva fuera de la raíz del proyecto para evitar duplicar assets y documentación en el repositorio.
 
-## Pendiente antes de subir
-1. Completar/adjuntar las evidencias pendientes en `tasks/test-plan.md`: P-03 login inválido, P-05 persistencia tras reabrir, P-08 permiso denegado y P-10 acceso cruzado.
-2. Revisar P-04 edición de perfil y adjuntar comprobante de Firestore si está disponible.
-3. Decidir con el docente cómo presentar P-07: se probó con webcam en AVD y Storage Emulator; no se realizó la prueba en teléfono físico y Storage de producción no está verificado.
-4. Completar el correo de contacto de `docs/privacy-policy-demo.md` y personalizar/firmar la bitácora.
-5. Configurar nombre/correo local de Git y un remoto GitHub; crear el historial/release sin subir `android/key.properties`, el keystore, `tmp/` ni `firebase-export-*`.
-6. Subir al Moodle el paquete de documentación, `lib_happybee.zip`, `app-release.apk`, `app-release.aab`, capturas y bitácora.
+## Pruebas pendientes y limitaciones
+- P-03: login inválido; P-05: persistencia al cerrar y reabrir; P-08: permiso de cámara denegado; P-10: acceso cruzado entre cuentas: falta evidencia.
+- P-04: falta adjuntar evidencia de edición y recuperación del perfil.
+- La cámara se probó con webcam en AVD; la prueba con cámara física se omitió. Firebase Storage de producción no está validado; la carga se comprobó con Firebase Local Emulator Suite.
+- La bitácora personalizada debe llevar la firma personal del estudiante. La política de privacidad incluida es una demo y conserva un campo de contacto pendiente.
+- Confirmar en Moodle que la actividad aparece como entregada para calificación. El ZIP, de menos de 20 MB, contiene código comprimido, evidencias y documentación; APK y AAB están en el Release de GitHub.
 
-## Ubicación de paquetes Android
+## Ubicación local de los paquetes Android
 - APK: `build/app/outputs/flutter-apk/app-release.apk`
 - AAB: `build/app/outputs/bundle/release/app-release.aab`
-- Firma propia fuera del repositorio: `C:\Users\migue\happybee-upload-key.jks`
 
-No adjuntar el keystore ni las contraseñas.
+No adjuntar el keystore ni `android/key.properties`.
